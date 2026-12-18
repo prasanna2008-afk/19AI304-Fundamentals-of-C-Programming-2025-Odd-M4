@@ -41,7 +41,51 @@
 ### Step 14: 
   Stop
 # Program:
+#include <stdio.h>
+
+int main() {
+    int day, month, year;
+    int isValid = 0;
+
+    printf("Enter date (DD/MM/YYYY): ");
+    if (scanf("%d/%d/%d", &day, &month, &year) != 3) {
+        printf("Invalid date format.\n");
+        return 0;
+    }
+
+    if (year >= 1 && year <= 9999) {
+        if (month >= 1 && month <= 12) {
+            int maxDays;
+
+            if (month == 2) {
+                int isLeap = (year % 4 == 0 && year % 100 != 0) || (year % 400 == 0);
+                maxDays = isLeap ? 29 : 28;
+            } else if (month == 4 || month == 6 || month == 9 || month == 11) {
+                maxDays = 30;
+            } else {
+                maxDays = 31;
+            }
+
+            if (day >= 1 && day <= maxDays) {
+                isValid = 1;
+            }
+        }
+    }
+
+    if (isValid) {
+        printf("Valid date\n");
+    } else {
+        printf("Invalid date\n");
+    }
+
+    return 0;
+}
+
+
 # Output:
+Enter date (DD/MM/YYYY): 29/02/2024
+Valid date
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -89,7 +133,34 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 13: 
   Stop
 # Program:
+#include <stdio.h>
+
+int max(int a, int b) {
+    return (a > b) ? a : b;
+}
+
+int min(int a, int b) {
+    return (a < b) ? a : b;
+}
+
+int main() {
+    int num1, num2;
+
+    printf("Enter two numbers: ");
+    scanf("%d %d", &num1, &num2);
+
+    printf("Maximum: %d\n", max(num1, num2));
+    printf("Minimum: %d\n", min(num1, num2));
+
+    return 0;
+}
+
+
 # Output:
+Enter two numbers: 24 15
+Maximum: 24
+Minimum: 15
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -137,7 +208,38 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 11: 
  Stop
 # Program:
+#include <stdio.h>
+
+float celsiusToFahrenheit(float celsius) {
+    return (celsius * 9.0f / 5.0f) + 32.0f;
+}
+
+float fahrenheitToCelsius(float fahrenheit) {
+    return (fahrenheit - 32.0f) * 5.0f / 9.0f;
+}
+
+int main() {
+    float celsius, fahrenheit;
+
+    printf("Enter temperature in Celsius: ");
+    scanf("%f", &celsius);
+    printf("%.2f Celsius = %.2f Fahrenheit\n", celsius, celsiusToFahrenheit(celsius));
+
+    printf("Enter temperature in Fahrenheit: ");
+    scanf("%f", &fahrenheit);
+    printf("%.2f Fahrenheit = %.2f Celsius\n", fahrenheit, fahrenheitToCelsius(fahrenheit));
+
+    return 0;
+}
+
+
 # Output:
+Enter temperature in Celsius: 25
+25.00 Celsius = 77.00 Fahrenheit
+Enter temperature in Fahrenheit: 98.6
+98.60 Fahrenheit = 37.00 Celsius
+
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -185,7 +287,70 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 7: 
   Stop
 # Program:
+#include <stdio.h>
+
+void spiralPrint(int rows, int cols, int matrix[4][4]) {
+    int top = 0, bottom = rows - 1;
+    int left = 0, right = cols - 1;
+
+    while (top <= bottom && left <= right) {
+        // Print top row from left to right
+        for (int i = left; i <= right; i++) {
+            printf("%d ", matrix[top][i]);
+        }
+        top++;
+
+        // Print right column from top to bottom
+        for (int i = top; i <= bottom; i++) {
+            printf("%d ", matrix[i][right]);
+        }
+        right--;
+
+        // Print bottom row from right to left
+        if (top <= bottom) {
+            for (int i = right; i >= left; i--) {
+                printf("%d ", matrix[bottom][i]);
+            }
+            bottom--;
+        }
+
+        // Print left column from bottom to top
+        if (left <= right) {
+            for (int i = bottom; i >= top; i--) {
+                printf("%d ", matrix[i][left]);
+            }
+            left++;
+        }
+    }
+    printf("\n");
+}
+
+int main() {
+    int matrix[4][4];
+
+    printf("Enter elements of the 4x4 matrix:\n");
+    for (int i = 0; i < 4; i++) {
+        for (int j = 0; j < 4; j++) {
+            scanf("%d", &matrix[i][j]);
+        }
+    }
+
+    printf("Spiral Order: ");
+    spiralPrint(4, 4, matrix);
+
+    return 0;
+}
+
+
 # Output:
+Enter elements of the 4x4 matrix:
+1 2 3 4
+5 6 7 8
+9 10 11 12
+13 14 15 16
+Spiral Order: 1 2 3 4 8 12 16 15 14 13 9 5 6 7 11 10
+
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -220,7 +385,39 @@ To build a C program to convert a string as described above, using a user-define
 ### Step 6: 
  Stop
 # Program:
+#include <stdio.h>
+#include <string.h>
+#include <ctype.h>
+
+void capitalizeBoundaries(char str[]) {
+    int len = strlen(str);
+
+    for (int i = 0; i < len; i++) {
+        if (i == 0 || i == len - 1 || str[i - 1] == ' ' || str[i + 1] == ' ') {
+            str[i] = toupper((unsigned char)str[i]);
+        }
+    }
+}
+
+int main() {
+    char str[200];
+
+    printf("Enter a string: ");
+    fgets(str, sizeof(str), stdin);
+    str[strcspn(str, "\n")] = '\0';
+
+    capitalizeBoundaries(str);
+
+    printf("Modified string: %s\n", str);
+
+    return 0;
+}
+
+
 # Output:
+Enter a string: hello world from c programming
+Modified string: HellO WorlD FroM C ProgramminG
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
